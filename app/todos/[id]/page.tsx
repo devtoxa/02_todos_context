@@ -6,12 +6,10 @@ import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import React, { Suspense } from 'react'
 
-function TodoDetailContent() {
-  const params = useParams();
+export function TodoDetailContent({ id }: { id: string }) {
   const router = useRouter();
   const {getTodo,toggleTodo,deleteTodo} = useTodos();
 
-  const id = params.id as string
   const todo = getTodo(id)
   if(!todo){
     return(
@@ -72,9 +70,10 @@ function TodoDetailContent() {
 }
 
 export default function TodoDetailPage() {
+  const params = useParams();
   return (
     <Suspense fallback={<div className='text-center py-10 text-gray-500'>불러오는 중...</div>}>
-      <TodoDetailContent />
+      <TodoDetailContent id={params.id as string} />
     </Suspense>
   );
 }
